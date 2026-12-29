@@ -19,8 +19,10 @@
     <string-array name="dock_apps">
         <item>com.netflix.ninja</item>
         <item>com.amazon.amazonvideo.livingroom</item>
-        <item>com.google.android.youtube.tv</item>
-        <item>in.startv.hotstar</item>
+        <item>com.apple.atve.androidtv.appletv</item>
+        <item>com.spotify.tv.android</item>
+        <item>org.videolan.vlc</item>
+        <item>org.smarttube.beta</item>
     </string-array>
     <!-- With fewer dock_apps than columns (or a dock app that is not installed), the free dock slots take
          the first grid apps, so the dock never shows a gap. false leaves them empty (#162); a theme can
@@ -216,6 +218,10 @@
          where the firmware hands KEYCODE_GUIDE (172) to the stock launcher and no app ever receives it. Leave empty
          to omit. -->
     <string-array name="app_keys" translatable="false">
+        <item>4062:com.netflix.ninja</item>
+        <item>4099:com.amazon.amazonvideo.livingroom</item>
+        <item>190:org.smarttube.beta</item>
+        <item>83:settings</item>
     </string-array>
 
     <!-- Package of the stock launcher, for TVs whose firmware turns it back on after it was disabled. XGIMI's
@@ -387,7 +393,7 @@
 
     <!-- Tiles per row in the grid; the dock always has this many slots. Tiles are 180dp wide at 4 columns and
          shrink to fit from 5 up (about 144dp at 5, 117dp at 6 on a 1080p TV). -->
-    <integer name="columns">4</integer>
+    <integer name="columns">6</integer>
 
     <!-- Basic motion is on; advanced effects are opt-in in the launcher's own Settings screen. -->
     <bool name="animations">true</bool>
@@ -508,7 +514,7 @@
          Android's click only follows Settings > System sounds, so turn that off as well
          (`settings put system sound_effects_enabled 0`), or each move clicks twice. Replace the wav to use another
          sound. Off by default; a theme can set "nav_tick": true. -->
-    <bool name="nav_tick">false</bool>
+    <bool name="nav_tick">true</bool>
     <!-- The clock screensaver (Home idle clock and the system screensaver) over Home's wallpaper instead of black with
          a coloured glow. The clock still moves every minute. Can also be set with "clock_wallpaper" in a theme. -->
     <bool name="clock_wallpaper">false</bool>

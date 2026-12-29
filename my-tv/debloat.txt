@@ -1,0 +1,51 @@
+# TCL 55Q6C (G08, G08_4K_GB), Google TV 14, firmware UTT2.250416.001 AU02. Applied 27 October 2026.
+# Apply:   TV_HOST=<tv ip>:<port> tools/disable.sh my-tv/debloat.txt
+# Undo:    TV_HOST=<tv ip>:<port> tools/restore.sh my-tv/debloat.txt com.google.android.apps.tv.launcherx
+# Everything is DISABLED, not uninstalled.
+#
+# Kept: Netflix, Prime Video, Max, Apple TV, Spotify, YouTube, AirPlay, Chromecast built-in (mediashell), the game
+# bar, Play Store. Also kept: com.tcl.ttvs and com.tcl.interactive (source overlays), com.tcl.suspension (Input
+# button), com.tcl.autopair (remote pairing).
+# launcher/build-and-install.sh disables the stock launcher, com.google.android.apps.tv.launcherx.
+
+# telemetry and Android 14 ad services
+com.tcl.logkit                         # log capture
+com.google.android.feedback
+com.android.tv.feedbackconsent
+com.android.adservices.api             # Privacy Sandbox
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# TCL promo, pushed content and store demo
+com.tcl.messagebox                     # pushed messages and promos
+com.tcl.esticker                       # store-demo sticker
+com.tcl.exhibit                        # store demo
+com.tcl.tv.tclhome_passive             # TCL content pushed to the home screen at boot
+com.tcl.dashboard                      # TCL Home panel and its promos
+com.tcl.channelplus                    # TCL Live channels
+com.tcl.waterfall.overseas             # TCL Channel
+
+# TCL and Google extras
+com.tcl.ocean.instructions             # on-TV manual
+com.tcl.hearaid                        # hearing test
+com.tcl.t_solo                         # Bluetooth "listen alone"
+com.tcl.repairguide                    # self-diagnosis
+com.tcl.usercenter                     # TCL account
+com.tcl.guard                          # cleaner / app manager
+com.android.printspooler
+com.google.android.syncadapters.calendar
+com.google.android.onetimeinitializer
+
+# off by choice
+com.disney.disneyplus
+com.google.android.youtube.tvmusic
+com.tcl.miracast                       # screen mirroring; AirPlay stays
+com.tcl.smartalexa
+com.tcl.magiconnectfree                # TCL phone app
+com.google.android.videos              # Google TV movie store
+com.google.android.play.games
+com.google.android.katniss             # Google Assistant, the remote's mic button
+com.tcl.eva                            # TCL voice and gesture layer
+
+# setup wizard: takes Home once launcherx is off. Join the Wi-Fi again in Settings first
+com.google.android.tungsten.setupwraith
